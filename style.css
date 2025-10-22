@@ -1,0 +1,61 @@
+.table-responsive {
+    margin-top: 20px;
+}
+
+.modal-footer .btn {
+    min-width: 80px;
+}
+
+.container-fluid {
+    padding: 20px;
+}
+
+/* === ESTILOS PARA QUE NO PAREZCA TABLA PERO MANTENGA LA ESTRUCTURA === */
+.table-custom thead tr {
+    border-bottom: 2px solid #dee2e6;
+}
+
+.table-custom tbody tr {
+    border-bottom: 1px solid #e9ecef;
+    height: 70px;
+}
+
+/* Eliminar bordes laterales e internos de las celdas */
+.table-custom th, .table-custom td {
+    border: none !important;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.table-custom.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #f8f9fa;
+}
+
+/* === AJUSTE DEL INTERRUPTOR DE ESTADO (VERDE EN ACTIVO) === */
+.estado-switch {
+    /* Asegura que el switch se alinee y no distorsione la fila */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    margin: auto;
+}
+
+.estado-switch .form-check-input {
+    width: 3.5em;
+    height: 2em;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+    background-position: left center;
+}
+
+/* La clave para el color verde cuando está activo */
+.estado-switch .form-check-input:checked {
+    background-color: #28a745; /* Color verde de Bootstrap */
+    border-color: #28a745;
+    background-position: right center;
+}
+
+/* Centrar contenido en Acciones y Estado para mejor apariencia */
+.acciones, .estado-col {
+    text-align: center;
+}

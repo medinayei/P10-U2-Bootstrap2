@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración de Usuarios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin=" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+<div class="container-fluid">
+
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="usuarios-tab" data-bs-toggle="tab" data-bs-target="#usuarios-pane" type="button" role="tab" aria-controls="usuarios-pane" aria-selected="true">Usuarios</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="roles-tab" data-bs-toggle="tab" data-bs-target="#roles-pane" type="button" role="tab" aria-controls="roles-pane" aria-selected="false">Roles</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="permisos-tab" data-bs-toggle="tab" data-bs-target="#permisos-pane" type="button" role="tab" aria-controls="permisos-pane" aria-selected="false">Permisos</button>
+        </li>
+        <li class="nav-item ms-auto" role="presentation">
+            <button class="btn btn-outline-danger" type="button">Salir</button>
+        </li>
+    </ul>
+<hr>
+    <div class="tab-content" id="myTabContent">
+        <div class="tab-pane fade show active" id="usuarios-pane" role="tabpanel" aria-labelledby="usuarios-tab" tabindex="0">
+
+            <h2 class="mt-3">Usuarios</h2>
+
+            <button type="button" class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#modalAgregarUsuario">
+                 Agregar (+)
+            </button>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle table-custom">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Nickname</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Roles</th>
+                            <th scope="col" class="estado-col">Estado</th>
+                            <th scope="col" class="acciones">Editar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>yemariaca</td>
+                            <td>Yeimi Medina Mariaca</td>
+                            <td>ADMIN, VENTANA</td>
+                            <td class="estado-col">
+                                <div class="form-check form-switch estado-switch">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="estadoYeimi" checked>
+                                    <label class="form-check-label visually-hidden" for="estadoYeimi">Estado</label>
+                                </div>
+                            </td>
+                            <td class="acciones">
+                                <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalEditarUsuario">
+                                     Editar
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>perezj</td>
+                            <td>Juan Pérez</td>
+                            <td>REPORTES</td>
+                            <td class="estado-col">
+                                <div class="form-check form-switch estado-switch">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="estadoJuan">
+                                    <label class="form-check-label visually-hidden" for="estadoJuan">Estado</label>
+                                </div>
+                            </td>
+                            <td class="acciones">
+                                <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalEditarUsuario">
+                                     Editar
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <nav aria-label="Paginación de Usuarios">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" aria-label="Anterior">
+                            <span aria-hidden="true">&laquo;</span>
+                        </a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item"><a class="page-link" href="#">4</a></li>
+                    <li class="page-item"><a class="page-link" href="#">5</a></li>
+                    <li class="page-item"><a class="page-link" href="#">6</a></li>
+                    <li class="page-item"><a class="page-link" href="#">7</a></li>
+                    <li class="page-item"><a class="page-link" href="#">8</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#" aria-label="Siguiente">
+                            <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+        <div class="tab-pane fade" id="roles-pane" role="tabpanel" aria-labelledby="roles-tab" tabindex="0">
+            <h2 class="mt-3">Roles - Contenido en construcción</h2>
+        </div>
+        <div class="tab-pane fade" id="permisos-pane" role="tabpanel" aria-labelledby="permisos-tab" tabindex="0">
+            <h2 class="mt-3">Permisos - Contenido en construcción</h2>
+        </div>
+    </div>
+</div>
+<hr>
+<div class="modal fade" id="modalAgregarUsuario" tabindex="-1" aria-labelledby="modalAgregarUsuarioLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="modalAgregarUsuarioLabel"> Agregar Nuevo Usuario</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formAgregarUsuario">
+                    <div class="mb-3">
+                        <label for="nuevoNickname" class="form-label">Nickname</label>
+                        <input type="text" class="form-control" id="nuevoNickname" placeholder="Ej: yemariaca">
+                    </div>
+                    <div class="mb-3">
+                        <label for="nuevoNombreCompleto" class="form-label">Nombre Completo</label>
+                        <input type="text" class="form-control" id="nuevoNombreCompleto" placeholder="Ej: Yeimi Medina Mariaca">
+                    </div>
+                    <div class="mb-3">
+                        <label for="nuevoRoles" class="form-label">Roles</label>
+                        <select class="form-select" id="nuevoRoles" multiple>
+                            <option value="ADMIN">ADMIN</option>
+                            <option value="VENTANA">VENTANA</option>
+                            <option value="REPORTES">REPORTES</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button type="submit" form="formAgregarUsuario" class="btn btn-success">Guardar Usuario</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalEditarUsuario" tabindex="-1" aria-labelledby="modalEditarUsuarioLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="modalEditarUsuarioLabel"> Editar: Usuario (yemariaca)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formEditarUsuario">
+                    <div class="mb-3">
+                        <label for="editarNickname" class="form-label">Nickname</label>
+                        <input type="text" class="form-control" id="editarNickname" value="yemariaca" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editarNombreCompleto" class="form-label">Nombre Completo</label>
+                        <input type="text" class="form-control" id="editarNombreCompleto" value="Yeimi Medina Mariaca">
+                    </div>
+                    <div class="mb-3">
+                        <label for="editarRoles" class="form-label">Roles</label>
+                        <select class="form-select" id="editarRoles" multiple>
+                            <option value="ADMIN" selected>ADMIN</option>
+                            <option value="VENTANA" selected>VENTANA</option>
+                            <option value="REPORTES">REPORTES</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button type="submit" form="formEditarUsuario" class="btn btn-primary">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+</body>
+</html>
